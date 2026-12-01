@@ -1237,6 +1237,12 @@ onAuthStateChanged(auth, () => {
     body.season-newyear .ny-snow { z-index: 50 !important; }
   </style>
   
+
+  <style>
+    /* ПАТЧ: Оставляем только один ответ */
+    .type-selector button:not(:first-child) { display: none !important; }
+    button[data-type="multiple"], button[data-type="text"], button[data-type="truefalse"] { display: none !important; }
+  </style>
 </head>
 <body>
 
@@ -3511,9 +3517,9 @@ function openTestEditor(testId, testData) {
     
     const typesHTML = '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">' +
         '<button type="button" class="small" data-set-type="single" style="' + (qType==='single'?'background:#7c3aed;':'') + '">Один ответ</button>' +
-        '<button type="button" class="small" data-set-type="multi" style="' + (qType==='multi'?'background:#7c3aed;':'') + '">Много ответов</button>' +
-        '<button type="button" class="small" data-set-type="tf" style="' + (qType==='tf'?'background:#7c3aed;':'') + '">Верно/Неверно</button>' +
-        '<button type="button" class="small" data-set-type="text" style="' + (qType==='text'?'background:#7c3aed;':'') + '">Текстовый</button>' +
+        '' +
+        '' +
+        '' +
       '</div>';
     
     let answersHTML = '';
